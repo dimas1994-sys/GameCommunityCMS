@@ -1,0 +1,24 @@
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+framework:
+    secret: '%env(APP_SECRET)%'
+
+    # Note that the session will be started ONLY if you read or write from it.
+    session: true
+    rate_limiter:
+        auth:
+            policy: token_bucket
+            limit: 10
+            rate: { interval: '1 minute', amount: 10 }
+        password_reset:
+            policy: token_bucket
+            limit: 5
+            rate: { interval: '1 hour', amount: 5 }
+
+    #esi: true
+    #fragments: true
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

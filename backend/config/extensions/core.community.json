@@ -1,0 +1,16 @@
+{
+  "id": "core.community",
+  "name": "Community Core",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Core community module foundation for users and future community features.",
+  "author": "Game Community CMS contributors",
+  "license": "GPL-3.0-or-later",
+  "required_api_version": "1.0",
+  "dependencies": [],
+  "permissions": ["community.view", "community.manage"],
+  "entrypoint": "src/Community/CommunityModule.php",
+  "routes": [],
+  "events": ["cms.extension.installed", "cms.extension.activated"],
+  "migrations": []
+}
